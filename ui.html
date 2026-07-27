@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>StudIQ</title>
+&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;&emsp14;
+<!-- <button onclick="location.href='dashboard.html'">Go to Dashboard</button> -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: url("D:\\1.jpg") no-repeat center center fixed;
+    background-attachment: fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+body {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* TITLE */
+h1 {
+    margin-top: 30px;
+    font-size: 55px;
+    font-family: 'Courier New', Courier, monospace;
+   
+}
+
+.subtitle {
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+/* CARD */
+.card {
+    width: 65%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(120, 142, 231, 0.4);
+    transition: 0.4s;
+    animation: fadeIn 0.8s ease;
+}
+
+.card {
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(227, 205, 6, 0.3);
+}
+
+/* INPUT */
+input {
+    padding: 14px;
+    width: 260px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 10px;
+    font-size: 16px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+    transition: 0.4s;
+}
+
+input:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #06a6ea;
+    background: rgba(255,255,255,0.15);
+}
+/* BUTTON */
+button {
+    padding: 12px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(270deg, #3d63ee, #00c8ff, #00f7ff);
+    background-size: 400% 400%;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    animation: gradientMove 5s ease infinite;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #a204eb;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0%;}
+    50% {background-position: 100%;}
+    100% {background-position: 0%;}
+}
+
+/* PROGRESS */
+.progress-container {
+    width: 70%;
+    background: #333;
+    margin: 15px auto;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    height: 12px;
+    width: 0%;
+    background: #ab71f69c;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+/* ANALYSIS */
+.analysis-box p {
+    background: rgba(0,255,255,0.1);
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+    animation: slideUp 0.5s ease;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 > 🎯 StudIQ</h1>
+<p class="subtitle">Smarter Learning. Backed by Intelligence.</p>
+
+<div class="card">
+    <h2>🧠 Quiz</h2>
+    <p id="question">Click Start</p>
+
+    <input type="text" id="answer" placeholder="Enter answer">
+
+    <br>
+    <button onclick="location.href='dashboard.html'">Go to Dashboard</button>
+    <button onclick="getQuestion()">Start</button>
+    <button onclick="submitAnswer()">Submit</button>
+    <button onclick="reset()">Reset</button>
+
+    <p id="resultMsg"></p>
+    <p id="scoreText"></p>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <canvas id="performanceChart"></canvas>
+</div>
+
+<div class="card">
+    <h2>📊 AI Analysis</h2>
+    <div id="analysis" class="analysis-box"></div>
+</div>
+
+<script>
+let currentQuestion = null;
+let startTime = null;
+let score = 0;
+let total = 0;
+let chart;
+
+/* INIT CHART */
+function initChart() {
+    const ctx = document.getElementById('performanceChart');
+
+    chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Correct', 'Wrong'],
+            datasets: [{
+                data: [0, 0],
+                backgroundColor: ['#1642e06c', '#f34e218a'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '65%',
+            plugins: {
+                legend: { labels: { color: 'white' } }
+            }
+        }
+    });
+}
+
+/* GET QUESTION */
+function getQuestion() {
+    fetch("http://127.0.0.1:5000/question")
+    .then(res => res.json())
+    .then(data => {
+        currentQuestion = data;
+        document.getElementById("question").innerText =
+            data.question + " (" + data.difficulty + ")";
+        startTime = Date.now();
+    });
+}
+
+/* SUBMIT */
+function submitAnswer() {
+    let userAns = document.getElementById("answer").value;
+
+    if (!currentQuestion) return;
+
+    let timeTaken = Math.floor((Date.now() - startTime)/1000);
+    let isCorrect = userAns == currentQuestion.answer;
+
+    total++;
+    if (isCorrect) score++;
+
+    document.getElementById("resultMsg").innerText =
+        isCorrect ? "✅ Correct!" : "❌ Wrong! AI adapting...";
+
+    document.getElementById("scoreText").innerText =
+        `Score: ${score}/${total}`;
+
+    let percent = (score/total)*100;
+    document.getElementById("progressBar").style.width = percent + "%";
+
+    let wrong = total - score;
+    chart.data.datasets[0].data = [score, wrong];
+    chart.update();
+
+    fetch("http://127.0.0.1:5000/submit", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            topic: currentQuestion.topic,
+            correct: isCorrect,
+            time: timeTaken
+        })
+    });
+
+    getRecommendation();
+}
+
+/* RECOMMENDATION */
+function getRecommendation() {
+
+    document.getElementById("analysis").innerHTML = "🤖 AI analyzing...";
+
+    setTimeout(() => {
+        fetch("http://127.0.0.1:5000/recommend")
+        .then(res => res.json())
+        .then(data => {
+
+            let html = "<h3>📉 Learning Gaps</h3>";
+
+            data.analysis.forEach(a => {
+                html += `<p>${a.message}</p>`;
+            });
+
+            html += "<h3>🎯 Recommended Practice</h3>";
+
+            data.recommended.forEach(q => {
+                html += `<p>${q.question}</p>`;
+            });
+
+            document.getElementById("analysis").innerHTML = html;
+        });
+    }, 600);
+}
+
+/* RESET */
+function reset() {
+    score = 0;
+    total = 0;
+    chart.data.datasets[0].data = [0,0];
+    chart.update();
+
+    document.getElementById("scoreText").innerText = "";
+    document.getElementById("analysis").innerHTML = "";
+    document.getElementById("progressBar").style.width = "0%";
+}
+
+/* LOAD */
+window.onload = initChart;
+
+</script>
+
+</body>
+</html>

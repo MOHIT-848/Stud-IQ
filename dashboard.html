@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>StudIQ Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+    display: flex;
+    height: 100vh;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #0a1f44, #1976d2);
+    color: white;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+/* PROFILE */
+.profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile img {
+    background-image: url("c:\Users\ASUSD\OneDrive\Pictures\mobile\IMG20250823183435.heic");
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+/* MENU */
+.menu {
+    margin-top: 20px;
+}
+
+.menu button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: white;
+    color: #1976d2;
+}
+
+/* LOGOUT */
+.logout {
+    margin-top: 20px;
+    background: #ff4d4d !important;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-btn {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* SLIDE EFFECT */
+.hide {
+    transform: translateX(-250px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <div class="profile">
+        <img src="https://via.placeholder.com/90">
+        <h3>Student</h3>
+    </div>
+
+    <div class="menu">
+        <button onclick="showSection('activity')">📊 Activities</button>
+        <button onclick="showSection('rewards')">🏆 Rewards</button>
+        <button onclick="showSection('profile')">👤 Profile</button>
+        <button class="logout" onclick="logout()">🚪 Logout</button>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="topbar">
+        <span class="toggle-btn" onclick="toggleSidebar()">☰</span>
+        <h2>Dashboard</h2>
+    </div>
+
+    <div class="cards" id="content">
+
+        <div class="card">Welcome to StudIQ Dashboard</div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SIDEBAR TOGGLE */
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("hide");
+}
+
+/* SWITCH CONTENT */
+function showSection(section) {
+
+    let content = document.getElementById("content");
+
+    if(section === "activity") {
+        content.innerHTML = `
+        <div class="card">📊 You completed 5 quizzes today</div>
+        <div class="card">⏱ Average time: 12 sec</div>
+        `;
+    }
+
+    if(section === "rewards") {
+        content.innerHTML = `
+        <div class="card">🏆 Level 2 Achieved</div>
+        <div class="card">⭐ 150 Points Earned</div>
+        `;
+    }
+
+    if(section === "profile") {
+        content.innerHTML = `
+        <div class="card">👤 Name: Student</div>
+        <div class="card">📚 Strong in Geometry</div>
+        `;
+    }
+}
+
+/* LOGOUT */
+function logout() {
+    alert("Logged out!");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

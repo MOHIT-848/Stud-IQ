@@ -1,0 +1,12 @@
+{
+    "Algebra": {
+        "attempted": 41,
+        "correct": 27,
+        "avg_time": 189.6829268292683
+    },
+    "Geometry": {
+        "attempted": 65,
+        "correct": 19,
+        "avg_time": 16.86153846153846
+    }
+}

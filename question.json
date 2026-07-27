@@ -1,0 +1,9 @@
+[
+  {"id":1, "topic":"Algebra", "difficulty":"easy", "question":"2x + 3 = 7", "answer":"2"},
+  {"id":2, "topic":"Algebra", "difficulty":"medium", "question":"3x + 5 = 20", "answer":"5"},
+  {"id":3, "topic":"Algebra", "difficulty":"hard", "question":"5x - 10 = 40", "answer":"10"},
+  
+  {"id":4, "topic":"Geometry", "difficulty":"easy", "question":"Sum of triangle angles?", "answer":"180"},
+  {"id":5, "topic":"Geometry", "difficulty":"medium", "question":"Square area if side=4?", "answer":"16"},
+  {"id":6, "topic":"Geometry", "difficulty":"hard", "question":"Circle area formula?", "answer":"pi*r^2"}
+]
